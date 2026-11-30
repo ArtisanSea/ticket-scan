@@ -44,6 +44,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-mm", type=float, default=160, help="検出する最大辺の長さ (mm)")
     parser.add_argument("-t", "--threshold", type=int, help="固定二値化閾値 (0-255)")
     parser.add_argument("--debug", action="store_true", help="検出枠と連番を描いた画像を保存")
+    parser.add_argument(
+        "--allow-large-images",
+        action="store_true",
+        help="信頼できる巨大画像に限り、Pillowの画素数警告・制限を一時的に解除",
+    )
     args = parser.parse_args()
     if args.dpi <= 0:
         parser.error("--dpi は1以上を指定してください")
@@ -220,9 +225,18 @@ def save_image(crop: np.ndarray, path: Path, output_format: str, dpi: tuple[floa
         image.save(path, format="JPEG", **options)
 
 
-def read_dpi(path: Path, fallback_dpi: int) -> tuple[float, float]:
-    with Image.open(path) as source:
-        dpi = source.info.get("dpi")
+def read_dpi(
+    path: Path, fallback_dpi: int, allow_large_images: bool = False
+) -> tuple[float, float]:
+    previous_limit = Image.MAX_IMAGE_PIXELS
+    if allow_large_images:
+        Image.MAX_IMAGE_PIXELS = None
+    try:
+        with Image.open(path) as source:
+            dpi = source.info.get("dpi")
+    finally:
+        if allow_large_images:
+            Image.MAX_IMAGE_PIXELS = previous_limit
     if isinstance(dpi, tuple) and len(dpi) >= 2 and dpi[0] > 0 and dpi[1] > 0:
         return float(dpi[0]), float(dpi[1])
     return float(fallback_dpi), float(fallback_dpi)
@@ -243,7 +257,7 @@ def process_image(path: Path, args: argparse.Namespace) -> int:
     if image is None:
         raise ValueError(f"画像を読み込めません: {path}")
     try:
-        dpi = read_dpi(path, args.dpi)
+        dpi = read_dpi(path, args.dpi, args.allow_large_images)
         tickets, _ = detect_tickets(
             image, args.bg, args.dpi, args.min_mm, args.max_mm, args.threshold
         )
@@ -278,7 +292,7 @@ def process_paths(paths: Iterable[Path], args: argparse.Namespace) -> int:
     for path in tqdm(path_list, desc="画像を処理中", unit="枚"):
         try:
             total += process_image(path, args)
-        except (OSError, ValueError, cv2.error) as error:
+        except (OSError, ValueError, Image.DecompressionBombError, cv2.error) as error:
             print(f"エラー: {path}: {error}", file=sys.stderr)
             errors += 1
     print(f"完了: {total} 枚のきっぷを保存しました。")
