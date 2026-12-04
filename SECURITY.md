@@ -2,9 +2,7 @@
 
 このリポジトリまたはブラウザ版に脆弱性と思われる問題を見つけた場合は、悪用を防ぐため、公開Issueや公開コメントには詳細を書かないでください。
 
-GitHubリポジトリの **Security** タブから **Report a vulnerability** を選び、非公開の脆弱性報告を送ってください。
-
-**注意:** 2026-12-04時点で、このリポジトリではGitHubの非公開脆弱性報告機能が無効です。リポジトリ管理者がGitHubの **Settings → Code security and analysis → Private vulnerability reporting** から有効にするまでは、非公開報告フォームは利用できません。機能が有効になるまでは、公開Issueやコメントに詳細を投稿しないでください。
+GitHubの[Securityタブ](https://github.com/ArtisanSea/ticket-scan/security)から **Report a vulnerability** を選び、非公開の脆弱性報告を送ってください。脆弱性報告機能が利用できない場合も、悪用を防ぐため、公開Issueやコメントに詳細を投稿しないでください。
 
 報告には、影響する機能、再現に必要な手順、想定される影響を含めてください。実際の利用者の画像や個人情報、認証情報は送らないでください。
 
