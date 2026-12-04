@@ -18,14 +18,11 @@ python -m streamlit run web_app.py
 
 画像の取り扱いについては[プライバシー案内](PRIVACY.md)を、脆弱性の報告方法については[セキュリティポリシー](SECURITY.md)を確認してください。質問や通常の不具合報告は[GitHub Issues](https://github.com/ArtisanSea/ticket-scan/issues)へお願いします。脆弱性の詳細は公開Issueに投稿しないでください。
 
-### インターネットに公開する
+### 公開版の運用・再デプロイ
 
-GitHubにこのリポジトリを置き、[Streamlit Community Cloud](https://share.streamlit.io/) からデプロイできます。無料枠や利用条件は変更されることがあるため、公開前にサービス側の条件を確認してください。
+公開中のアプリは、GitHubの `main` ブランチから[Streamlit Community Cloud](https://share.streamlit.io/)で配信しています。`main` に変更がマージされると、通常はStreamlit Cloudがアプリを再デプロイします。デプロイ状況やエラーはStreamlit Cloudのアプリ管理画面にある **Manage app** から確認できます。
 
-1. GitHubにリポジトリを作成・プッシュします。
-2. Streamlit Community CloudでGitHubアカウントを連携し、**Create app** を選びます。
-3. このリポジトリ、公開したいブランチ（通常は `main`）、メインファイル `web_app.py` を指定してデプロイします。
-4. 発行されたURLを開き、画像をアップロードしてZIPをダウンロードできることを確認します。
+別のStreamlit Cloudアプリとして公開する場合は、GitHubアカウントを連携して **Create app** を選び、このリポジトリ、ブランチ（通常は `main`）、メインファイル `web_app.py` を指定します。利用枠、料金、データの取り扱いは変更されることがあるため、公開前にStreamlit Cloudの最新の利用条件を確認してください。
 
 公開後は誰でも画像を送信できるため、アップロード上限を超える画像は拒否されます。利用者が増えた場合や大量・高解像度画像を扱う場合は、CPU・メモリ・同時利用数の上限を確認し、必要に応じて有料プランや専用ホスティングを検討してください。
 
