@@ -2,3 +2,4 @@ opencv-python
 numpy
 Pillow
 tqdm
+streamlit>=1.40,<2
